@@ -14,7 +14,7 @@ const projects = (await getCollection('projects')).sort(
 );
 ---
 
-<BaseLayout title={`${profile.name} â€” Software Engineer`}>
+<BaseLayout title={`${profile.name} — Software Engineer`}>
   <header class="site-header">
     <h1>{profile.name}</h1>
     <p class="headline">{profile.headline}</p>
@@ -45,7 +45,7 @@ const projects = (await getCollection('projects')).sort(
               </span>
             </div>
             <p>{project.data.summary}</p>
-            <div class="tech-line">{project.data.stack.join(' Â· ')}</div>
+            <div class="tech-line">{project.data.stack.join(' · ')}</div>
           </div>
         </article>
       ))}
@@ -90,7 +90,7 @@ const projects = (await getCollection('projects')).sort(
           <div class="rail-label">{item.period}</div>
           <div>
             <div class="rail-title">
-              {item.role} <span class="rail-sub">â€” {item.organization}</span>
+              {item.role} <span class="rail-sub">— {item.organization}</span>
             </div>
             <p>{item.summary}</p>
           </div>
@@ -107,7 +107,7 @@ const projects = (await getCollection('projects')).sort(
           <div class="rail-label">{item.period}</div>
           <div>
             <div class="rail-title">
-              {item.title} <span class="rail-sub">â€” {item.institution}</span>
+              {item.title} <span class="rail-sub">— {item.institution}</span>
             </div>
             <p>{item.details}</p>
           </div>
