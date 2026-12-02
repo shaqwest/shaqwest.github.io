@@ -1,0 +1,129 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  profile,
+  additionalTools,
+  experience,
+  education,
+  technicalIndex,
+} from '../data/profile';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout title={`${profile.name} — Software Engineer`}>
+  <header class="site-header">
+    <h1>{profile.name}</h1>
+    <p class="headline">{profile.headline}</p>
+    <p class="meta-line">
+      {profile.location} &middot;
+      <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">{profile.githubHandle}</a>
+      &middot;
+      <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      <span class="no-print">
+        &middot; <a href={profile.resumePath} target="_blank" rel="noopener noreferrer">[Resume PDF]</a>
+      </span>
+    </p>
+  </header>
+
+  <section class="section" aria-labelledby="selected-work">
+    <h2 id="selected-work">Selected Engineering Work</h2>
+    <div class="rail-list">
+      {projects.map((project) => (
+        <article class="rail-row">
+          <div class="rail-label">{project.data.period}</div>
+          <div>
+            <div class="rail-title">
+              <a href={`/projects/${project.id}`}>{project.data.title}</a>
+              <span class="mono muted no-print">
+                {' '}&middot;{' '}
+                <a href={project.data.repoUrl} target="_blank" rel="noopener noreferrer">Source</a>
+              </span>
+            </div>
+            <p>{project.data.summary}</p>
+            <div class="tech-line">{project.data.stack.join(' · ')}</div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="additional-tools">
+    <h2 id="additional-tools">Additional Tools</h2>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Tool</th>
+          <th>Description</th>
+          <th>Stack</th>
+        </tr>
+      </thead>
+      <tbody>
+        {additionalTools.map((tool) => (
+          <tr>
+            <td>
+              {tool.repoUrl ? (
+                <a href={tool.repoUrl} target="_blank" rel="noopener noreferrer">
+                  {tool.name}
+                </a>
+              ) : (
+                tool.name
+              )}
+            </td>
+            <td>{tool.description}</td>
+            <td class="mono muted">{tool.stack}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section" aria-labelledby="experience">
+    <h2 id="experience">Experience</h2>
+    <div class="rail-list">
+      {experience.map((item) => (
+        <article class="rail-row">
+          <div class="rail-label">{item.period}</div>
+          <div>
+            <div class="rail-title">
+              {item.role} <span class="rail-sub">— {item.organization}</span>
+            </div>
+            <p>{item.summary}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="education">
+    <h2 id="education">Education</h2>
+    <div class="rail-list">
+      {education.map((item) => (
+        <article class="rail-row">
+          <div class="rail-label">{item.period}</div>
+          <div>
+            <div class="rail-title">
+              {item.title} <span class="rail-sub">— {item.institution}</span>
+            </div>
+            <p>{item.details}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="technical-index">
+    <h2 id="technical-index">Technical Index</h2>
+    <div class="rail-list">
+      {technicalIndex.map((group) => (
+        <div class="rail-row">
+          <div class="rail-label">{group.category}</div>
+          <div class="mono">{group.items}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  showBackLink?: boolean;
+}
+
+const {
+  title,
+  description = 'Muhammad Syauqi Abdurrahman — Software Engineer (Full-Stack, Systems Tooling & QA)',
+  showBackLink = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <script is:inline>
+      (function () {
+        const stored = localStorage.getItem('theme');
+        if (stored === 'light' || stored === 'dark') {
+          document.documentElement.dataset.theme = stored;
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="container">
+      <div class="top-bar no-print">
+        {showBackLink && <a href="/">&larr; Index</a>}
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Toggle color theme"
+        >
+          [Dark]
+        </button>
+      </div>
+      <main>
+        <slot />
+      </main>
+    </div>
+
+    <script is:inline>
+      (function () {
+        const btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+
+        const getEffectiveTheme = () => {
+          const explicit = document.documentElement.dataset.theme;
+          if (explicit === 'light' || explicit === 'dark') return explicit;
+          return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        };
+
+        const syncLabel = () => {
+          btn.textContent = getEffectiveTheme() === 'dark' ? '[Light]' : '[Dark]';
+        };
+
+        syncLabel();
+
+        btn.addEventListener('click', () => {
+          const next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = next;
+          localStorage.setItem('theme', next);
+          syncLabel();
+        });
+      })();
+    </script>
+  </body>
+</html>
